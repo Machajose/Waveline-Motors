@@ -9,6 +9,7 @@ const navItems = [
   { to: "/admin/articles/new", label: "Add Article" },
   { to: "/admin/brands", label: "Brands" },
   { to: "/admin/brands/new", label: "Add Brand" },
+  { to: "/admin/terms", label: "Terms & Conditions" },
 ]
 
 export default function AdminLayout() {

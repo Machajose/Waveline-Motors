@@ -15,6 +15,8 @@ import ArticleDetail from "./pages/ArticleDetail"
 import ForSale from "./pages/ForSale"
 import Contact from "./pages/Contact"
 import Creative from "./pages/Creative"
+import Terms from "./pages/Terms"
+import AdminTermsEditor from "./pages/admin/TermsEditor"
 import AdminEvolutionList from "./pages/admin/EvolutionList"
 import AdminEvolutionGroupDetail from "./pages/admin/EvolutionGroupDetail"
 
@@ -45,6 +47,7 @@ export default function App() {
             <Route path="/for-sale" element={<ForSale />} />
             <Route path="/dealers" element={<Placeholder title="Dealers" />} />
             <Route path="/garage" element={<Placeholder title="Waveline Garage" />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="/kenya" element={<Placeholder title="Waveline Kenya" />} />
             <Route path="/creative" element={<Placeholder title="Waveline Creative" />} />
             <Route path="/contact" element={<Contact />} />
@@ -69,6 +72,7 @@ export default function App() {
 <Route path="brands" element={<AdminManufacturerList />} />
 <Route path="brands/new" element={<AdminManufacturerForm />} />
 <Route path="brands/:id" element={<AdminManufacturerForm />} />
+<Route path="terms" element={<AdminTermsEditor />} />
 <Route path="evolution" element={<AdminEvolutionList />} />
 <Route path="evolution/:group" element={<AdminEvolutionGroupDetail />} />
           </Route>

@@ -32,7 +32,7 @@ export default function Footer() {
           <div>
             <h4 className="mb-3 text-sm font-semibold text-white/80">Company</h4>
             <ul className="space-y-2 text-sm text-white/50">
-              <li><Link to="/kenya">Waveline Kenya</Link></li>
+              <li><Link to="/terms">Terms and Conditions</Link></li>
               <li><Link to="/creative">Waveline Creative</Link></li>
               <li><Link to="/partner-with-us">Partner With Us</Link></li>
             </ul>
