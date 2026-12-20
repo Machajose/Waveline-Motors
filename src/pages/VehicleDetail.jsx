@@ -11,10 +11,12 @@ export default function VehicleDetail() {
   const [evolutionVehicles, setEvolutionVehicles] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
     setLoading(true)
     setError(false)
+    setActiveIndex(0)
     getVehicleBySlug(slug)
       .then(async (v) => {
         setVehicle(v)
@@ -43,6 +45,9 @@ export default function VehicleDetail() {
     )
   }
 
+  const photos = [vehicle.image_url, ...(vehicle.gallery_urls || [])].filter(Boolean)
+  const activePhoto = photos[activeIndex] || photos[0] || vehicle.image_url
+
   const specs = [
     { label: "Price", value: vehicle.price },
     { label: "Year of Manufacture", value: vehicle.manufacture_year },
@@ -63,7 +68,8 @@ export default function VehicleDetail() {
       {/* Hero image */}
       <section className="relative h-[50vh] min-h-[360px] w-full overflow-hidden">
         <motion.img
-          src={vehicle.image_url}
+          key={activePhoto}
+          src={activePhoto}
           alt={vehicle.model_name}
           className="h-full w-full object-cover"
           initial={{ scale: 1.08, opacity: 0 }}
@@ -87,6 +93,28 @@ export default function VehicleDetail() {
           </div>
         </div>
       </section>
+
+      {photos.length > 1 && (
+        <div className="mx-auto max-w-5xl px-5 pt-6">
+          <div className="flex gap-3 overflow-x-auto pb-2" role="list" aria-label="Vehicle photos">
+            {photos.map((photo, index) => (
+              <button
+                key={photo}
+                type="button"
+                role="listitem"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show photo ${index + 1} of ${photos.length}`}
+                aria-current={index === activeIndex}
+                className={`h-16 w-24 flex-none overflow-hidden rounded-lg border-2 transition-opacity sm:h-20 sm:w-32 ${
+                  index === activeIndex ? "border-accent" : "border-transparent opacity-60 hover:opacity-100"
+                }`}
+              >
+                <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto max-w-5xl px-5 py-12">
         {vehicle.tagline && (

@@ -1,7 +1,7 @@
 import { supabase } from "../supabaseClient"
 
 // Keep chassis_number out of anonymous/public reads. Admin queries use their own select("*").
-const PUBLIC_VEHICLE_SELECT = "id,slug,manufacturer_id,model_name,generation,year_range,manufacture_year,image_url,tagline,story_text,fact_text,price,horsepower,body_type,fuel,transmission,condition,is_published,is_featured,is_car_of_the_day,is_for_sale,is_sold,is_evolution_only,mileage,location,whatsapp_number,evolution_group,featured_by,created_at,engine_capacity_cc,interior_color,exterior_color,vehicle_origin,manufacturers(name,slug)"
+const PUBLIC_VEHICLE_SELECT = "id,slug,manufacturer_id,model_name,generation,year_range,manufacture_year,image_url,tagline,story_text,fact_text,price,horsepower,body_type,fuel,transmission,condition,is_published,is_featured,is_car_of_the_day,is_for_sale,is_sold,is_evolution_only,mileage,location,whatsapp_number,evolution_group,featured_by,created_at,engine_capacity_cc,interior_color,exterior_color,vehicle_origin,gallery_urls,manufacturers(name,slug)"
 
 export async function getVehiclesByManufacturerSlug(manufacturerSlug) {
   const { data, error } = await supabase

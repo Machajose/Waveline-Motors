@@ -3,6 +3,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { supabase } from "../../lib/supabaseClient"
 import { getVehicleById, createVehicle, updateVehicle } from "../../lib/queries/adminVehicles"
 import ImageUploadField from "./ImageUploadField"
+import GalleryUploadField from "./GalleryUploadField"
 
 const emptyForm = {
   slug: "", manufacturer_id: "", model_name: "", generation: "", year_range: "", manufacture_year: "",
@@ -11,7 +12,7 @@ const emptyForm = {
   interior_color: "", exterior_color: "", chassis_number: "", vehicle_origin: "",
   is_published: true, is_featured: false, is_car_of_the_day: false,
   is_for_sale: false, is_sold: false, mileage: "", location: "", whatsapp_number: "",
-  evolution_group: "", featured_by: "",
+  evolution_group: "", featured_by: "", gallery_urls: [],
 }
 
 export default function AdminVehicleForm() {
@@ -27,7 +28,7 @@ export default function AdminVehicleForm() {
   useEffect(() => {
     supabase.from("manufacturers").select("id, name").order("name").then(({ data }) => setManufacturers(data || []))
     if (isEditing) {
-      getVehicleById(id).then((v) => setForm({ ...emptyForm, ...v }))
+      getVehicleById(id).then((v) => setForm({ ...emptyForm, ...v, gallery_urls: v.gallery_urls || [] }))
     }
   }, [id, isEditing])
 
@@ -48,6 +49,7 @@ export default function AdminVehicleForm() {
         ...form,
         manufacture_year: form.manufacture_year ? Number(form.manufacture_year) : null,
         engine_capacity_cc: form.engine_capacity_cc ? Number(form.engine_capacity_cc) : null,
+        gallery_urls: form.gallery_urls || [],
       }
       if (isEditing) {
         await updateVehicle(id, payload)
@@ -119,9 +121,20 @@ export default function AdminVehicleForm() {
         </div>
 
         <ImageUploadField
-          label="Vehicle Photo"
+          label="Cover Photo (main image)"
           value={form.image_url}
           onChange={(url) => setForm((f) => ({ ...f, image_url: url }))}
+          folder="vehicles"
+        />
+
+        <GalleryUploadField
+          value={form.gallery_urls}
+          onChange={(urls) => setForm((f) => ({ ...f, gallery_urls: urls }))}
+          onMakeCover={(url) => setForm((f) => ({
+            ...f,
+            image_url: url,
+            gallery_urls: [...(f.image_url ? [f.image_url] : []), ...f.gallery_urls.filter((u) => u !== url)],
+          }))}
           folder="vehicles"
         />
 

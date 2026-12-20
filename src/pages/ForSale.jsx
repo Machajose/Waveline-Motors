@@ -165,6 +165,7 @@ export default function ForSale() {
               <article className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={vehicle.image_url} alt={vehicle.model_name} className="h-full w-full object-cover" />
+                  {vehicle.gallery_urls?.length > 0 && <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-2.5 py-1 text-xs text-white">{vehicle.gallery_urls.length + 1} photos</span>}
                   {vehicle.is_sold && <span className="absolute left-3 top-3 rounded-full bg-red-500/90 px-3 py-1 text-xs font-bold uppercase text-white">Sold</span>}
                 </div>
                 <div className="p-4">
