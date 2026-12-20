@@ -30,7 +30,7 @@ export default function ChatWidget() {
     try {
       const reply = await sendChatMessage(newMessages)
       setMessages((m) => [...m, { role: "assistant", content: reply }])
-    } catch (err) {
+    } catch {
       setMessages((m) => [...m, { role: "assistant", content: "Sorry, something went wrong. Please try again." }])
     } finally {
       setLoading(false)

@@ -12,17 +12,22 @@ export default function AdminEvolutionList() {
 
   async function load() {
     setLoading(true)
-    const vehicles = await getAllVehiclesAdmin()
-    const map = new Map()
-    vehicles.forEach((v) => {
-      if (!v.evolution_group) return
-      if (!map.has(v.evolution_group)) {
-        map.set(v.evolution_group, { group: v.evolution_group, brand: v.manufacturers?.name, count: 0 })
-      }
-      map.get(v.evolution_group).count += 1
-    })
-    setGroups(Array.from(map.values()))
-    setLoading(false)
+    try {
+      const vehicles = await getAllVehiclesAdmin()
+      const map = new Map()
+      vehicles.forEach((v) => {
+        if (!v.evolution_group) return
+        if (!map.has(v.evolution_group)) {
+          map.set(v.evolution_group, { group: v.evolution_group, brand: v.manufacturers?.name, count: 0 })
+        }
+        map.get(v.evolution_group).count += 1
+      })
+      setGroups(Array.from(map.values()))
+    } catch (error) {
+      alert("Could not load evolution groups: " + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => { load() }, [])

@@ -32,17 +32,6 @@ export default function DiscoverMore({ vehicle }) {
             )}
           </AnimatePresence>
 
-          {vehicle.evolution_group && !vehicle.is_for_sale && (
-            <Link
-              to={`/evolution/${vehicle.evolution_group}`}
-              className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 transition-colors hover:border-accent/40"
-            >
-              <span className="text-sm">
-                <span className="font-semibold gradient-signature-text">Explore Its Evolution →</span>
-                <span className="ml-2 text-white/50">See how the {vehicle.name} has changed over the years.</span>
-              </span>
-            </Link>
-          )}
 
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <button

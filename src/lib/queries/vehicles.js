@@ -33,6 +33,7 @@ export async function getVehicleBySlug(slug) {
     .from("vehicles")
     .select(PUBLIC_VEHICLE_SELECT)
     .eq("slug", slug)
+    .eq("is_published", true)
     .single()
 
   if (error) throw error

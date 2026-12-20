@@ -34,7 +34,13 @@ async function checkRateLimit(identifier: string) {
   const { error: insertError } = await supabaseAdmin
     .from("rate_limits")
     .insert({ identifier, endpoint: "contact" })
-  return insertError ? "unavailable" : "allowed"
+  if (insertError) return "unavailable"
+
+  // Housekeeping: drop rate-limit rows older than a day.
+  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+  await supabaseAdmin.from("rate_limits").delete().lt("created_at", cutoff)
+
+  return "allowed"
 }
 
 Deno.serve(async (request) => {
@@ -45,7 +51,7 @@ Deno.serve(async (request) => {
 
   try {
     const body = await request.json()
-    const name = typeof body.name === "string" ? body.name.trim() : ""
+    const name = typeof body.name === "string" ? body.name.replace(/[\r\n\t]+/g, " ").trim() : ""
     const email = typeof body.email === "string" ? body.email.trim() : ""
     const message = typeof body.message === "string" ? body.message.trim() : ""
 

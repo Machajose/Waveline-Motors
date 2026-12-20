@@ -8,15 +8,24 @@ export default function AdminManufacturerList() {
 
   async function load() {
     setLoading(true)
-    setManufacturers(await getAllManufacturersAdmin())
-    setLoading(false)
+    try {
+      setManufacturers(await getAllManufacturersAdmin())
+    } catch (error) {
+      alert("Could not load brands: " + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => { load() }, [])
 
   async function handleDelete(id) {
     if (!confirm("Delete this brand? This will also delete its vehicles.")) return
-    await deleteManufacturer(id)
+    try {
+      await deleteManufacturer(id)
+    } catch (error) {
+      alert("Could not delete: " + error.message)
+    }
     load()
   }
 

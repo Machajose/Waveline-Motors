@@ -21,16 +21,24 @@ export default function AdminVehicleList() {
 
   async function load() {
     setLoading(true)
-    const data = await getAllVehiclesAdmin()
-    setVehicles(data)
-    setLoading(false)
+    try {
+      setVehicles(await getAllVehiclesAdmin())
+    } catch (error) {
+      alert("Could not load vehicles: " + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => { load() }, [])
 
   async function handleDelete(id) {
     if (!confirm("Delete this vehicle?")) return
-    await deleteVehicle(id)
+    try {
+      await deleteVehicle(id)
+    } catch (error) {
+      alert("Could not delete: " + error.message)
+    }
     load()
   }
 

@@ -18,7 +18,10 @@ export default function AdminLogin() {
       await login(email, password)
       navigate("/admin")
     } catch (err) {
-      setError("Invalid email or password.")
+      const badCredentials = err?.status === 400 || /invalid login credentials/i.test(err?.message || "")
+      setError(badCredentials
+        ? "Invalid email or password."
+        : "Could not reach the server. Check your connection and try again.")
     } finally {
       setLoading(false)
     }

@@ -15,8 +15,7 @@ export default function Home() {
   const [carOfTheDay, setCarOfTheDay] = useState(null)
   const [brands, setBrands] = useState([])
   const [articles, setArticles] = useState([])
-  const [loading, setLoading] = useState(true)
-
+  
   useEffect(() => {
     async function load() {
       try {
@@ -32,8 +31,6 @@ export default function Home() {
         setArticles(ar)
       } catch (err) {
         console.error("Error loading homepage data:", err)
-      } finally {
-        setLoading(false)
       }
     }
     load()

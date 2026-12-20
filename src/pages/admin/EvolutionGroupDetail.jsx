@@ -119,8 +119,13 @@ export default function AdminEvolutionGroupDetail() {
 
   async function load() {
     setLoading(true)
-    setVehicles(await getVehiclesByEvolutionGroupAdmin(group))
-    setLoading(false)
+    try {
+      setVehicles(await getVehiclesByEvolutionGroupAdmin(group))
+    } catch (error) {
+      alert("Could not load this timeline: " + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -130,7 +135,11 @@ export default function AdminEvolutionGroupDetail() {
 
   async function handleDelete(id) {
     if (!confirm("Remove this generation? This deletes it permanently.")) return
-    await deleteVehicle(id)
+    try {
+      await deleteVehicle(id)
+    } catch (error) {
+      alert("Could not delete: " + error.message)
+    }
     load()
   }
 
@@ -151,7 +160,8 @@ export default function AdminEvolutionGroupDetail() {
   }
 
   async function handleSaveExisting(vehicleForm) {
-    await updateVehicle(vehicleForm.id, vehicleForm)
+    const { generation, year_range, image_url, tagline, story_text } = vehicleForm
+    await updateVehicle(vehicleForm.id, { generation, year_range, image_url, tagline, story_text })
     load()
   }
 

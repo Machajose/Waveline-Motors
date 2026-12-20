@@ -24,7 +24,6 @@ export default function Footer() {
             <h4 className="mb-3 text-sm font-semibold text-white/80">Explore</h4>
             <ul className="space-y-2 text-sm text-white/50">
               <li><Link to="/vehicles">Vehicles</Link></li>
-              <li><Link to="/evolution">Evolution</Link></li>
               <li><Link to="/brands">Brands</Link></li>
               <li><Link to="/for-sale">For Sale</Link></li>
             </ul>

@@ -8,15 +8,24 @@ export default function AdminArticleList() {
 
   async function load() {
     setLoading(true)
-    setArticles(await getAllArticlesAdmin())
-    setLoading(false)
+    try {
+      setArticles(await getAllArticlesAdmin())
+    } catch (error) {
+      alert("Could not load articles: " + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => { load() }, [])
 
   async function handleDelete(id) {
     if (!confirm("Delete this article?")) return
-    await deleteArticle(id)
+    try {
+      await deleteArticle(id)
+    } catch (error) {
+      alert("Could not delete: " + error.message)
+    }
     load()
   }
 

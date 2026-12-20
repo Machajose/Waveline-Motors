@@ -16,6 +16,7 @@ import ForSale from "./pages/ForSale"
 import Contact from "./pages/Contact"
 import Creative from "./pages/Creative"
 import Terms from "./pages/Terms"
+import NotFound from "./pages/NotFound"
 import AdminTermsEditor from "./pages/admin/TermsEditor"
 import AdminEvolutionList from "./pages/admin/EvolutionList"
 import AdminEvolutionGroupDetail from "./pages/admin/EvolutionGroupDetail"
@@ -49,9 +50,9 @@ export default function App() {
             <Route path="/garage" element={<Placeholder title="Waveline Garage" />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/kenya" element={<Placeholder title="Waveline Kenya" />} />
-            <Route path="/creative" element={<Placeholder title="Waveline Creative" />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/partner-with-us" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
 
           <Route path="/admin/login" element={<AdminLogin />} />
