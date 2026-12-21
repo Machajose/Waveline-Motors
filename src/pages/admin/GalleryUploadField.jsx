@@ -2,7 +2,7 @@ import { useRef, useState } from "react"
 import { compressAndUploadImage, deleteImageByUrl } from "../../lib/imageUpload"
 
 const MAX_PHOTOS = 20
-const PARALLEL_UPLOADS = 3
+const PARALLEL_UPLOADS = 2
 
 export default function GalleryUploadField({ value = [], onChange, onMakeCover, folder = "vehicles", label = "More Photos" }) {
   const [progress, setProgress] = useState(null) // { done, total }
@@ -37,7 +37,7 @@ export default function GalleryUploadField({ value = [], onChange, onMakeCover, 
         try {
           uploaded[index] = await compressAndUploadImage(selected[index], folder)
         } catch (err) {
-          failed.push(`${selected[index].name} (${err.message})`)
+          failed.push(`${selected[index].name} (${err?.message || "unknown error"})`)
         }
         done += 1
         setProgress({ done, total: selected.length })
