@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { getVehicleBySlug, getVehiclesByEvolutionGroup } from "../lib/queries/vehicles"
 import Reveal from "../components/ui/Reveal"
 import EvolutionSection from "../components/vehicle/EvolutionSection"
+import PhotoViewer from "../components/vehicle/PhotoViewer"
 
 export default function VehicleDetail() {
   const { slug } = useParams()
@@ -12,11 +13,13 @@ export default function VehicleDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [viewerOpen, setViewerOpen] = useState(false)
 
   useEffect(() => {
     setLoading(true)
     setError(false)
     setActiveIndex(0)
+    setViewerOpen(false)
     getVehicleBySlug(slug)
       .then(async (v) => {
         setVehicle(v)
@@ -66,7 +69,10 @@ export default function VehicleDetail() {
   return (
     <div>
       {/* Hero image */}
-      <section className="relative h-[50vh] min-h-[360px] w-full overflow-hidden">
+      <section
+        className="relative h-[50vh] min-h-[360px] w-full cursor-zoom-in overflow-hidden"
+        onClick={() => photos.length > 0 && setViewerOpen(true)}
+      >
         <motion.img
           key={activePhoto}
           src={activePhoto}
@@ -77,6 +83,15 @@ export default function VehicleDetail() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+        {photos.length > 0 && (
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setViewerOpen(true) }}
+            className="absolute right-4 top-4 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80"
+          >
+            ⤢ View full photo{photos.length > 1 ? `s (${photos.length})` : ""}
+          </button>
+        )}
         <div className="absolute bottom-0 left-0 w-full px-5 pb-8">
           <div className="mx-auto max-w-5xl">
             {vehicle.manufacturers?.slug && (
@@ -96,7 +111,7 @@ export default function VehicleDetail() {
 
       {photos.length > 1 && (
         <div className="mx-auto max-w-5xl px-5 pt-6">
-          <div className="flex gap-3 overflow-x-auto pb-2" role="list" aria-label="Vehicle photos">
+          <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]" role="list" aria-label="Vehicle photos">
             {photos.map((photo, index) => (
               <button
                 key={photo}
@@ -170,6 +185,16 @@ export default function VehicleDetail() {
           </div>
         </Reveal>
       </div>
+
+      {viewerOpen && (
+        <PhotoViewer
+          photos={photos}
+          index={Math.min(activeIndex, photos.length - 1)}
+          onChange={setActiveIndex}
+          onClose={() => setViewerOpen(false)}
+          title={vehicle.model_name}
+        />
+      )}
 
       {evolutionVehicles.length > 0 && !vehicle.is_for_sale && (
         <EvolutionSection vehicles={evolutionVehicles} />
