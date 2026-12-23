@@ -68,67 +68,88 @@ export default function VehicleDetail() {
 
   return (
     <div>
-      {/* Hero image */}
-      <section
-        className="relative h-[50vh] min-h-[360px] w-full cursor-zoom-in overflow-hidden"
-        onClick={() => photos.length > 0 && setViewerOpen(true)}
-      >
-        <motion.img
-          key={activePhoto}
-          src={activePhoto}
-          alt={vehicle.model_name}
-          className="h-full w-full object-cover"
-          initial={{ scale: 1.08, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
-        {photos.length > 0 && (
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); setViewerOpen(true) }}
-            className="absolute right-4 top-4 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80"
+      {/* Title */}
+      <section className="mx-auto max-w-5xl px-5 pb-4 pt-8">
+        {vehicle.manufacturers?.slug && (
+          <Link
+            to={`/brands/${vehicle.manufacturers.slug}`}
+            className="text-sm font-medium uppercase tracking-wide text-accent hover:underline"
           >
-            ⤢ View full photo{photos.length > 1 ? `s (${photos.length})` : ""}
-          </button>
+            {vehicle.manufacturers.name}
+          </Link>
         )}
-        <div className="absolute bottom-0 left-0 w-full px-5 pb-8">
-          <div className="mx-auto max-w-5xl">
-            {vehicle.manufacturers?.slug && (
-              <Link
-                to={`/brands/${vehicle.manufacturers.slug}`}
-                className="text-sm font-medium uppercase tracking-wide text-accent hover:underline"
-              >
-                {vehicle.manufacturers.name}
-              </Link>
-            )}
-            <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">{vehicle.model_name}</h1>
-            <p className="mt-1 text-white/50">{vehicle.generation} · {vehicle.year_range}</p>
-            {vehicle.is_sold && <span className="mt-3 inline-block rounded-full bg-red-500/90 px-3 py-1 text-xs font-bold uppercase text-white">Sold</span>}
-          </div>
-        </div>
+        <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">{vehicle.model_name}</h1>
+        <p className="mt-1 text-white/50">{[vehicle.generation, vehicle.year_range].filter(Boolean).join(" · ")}</p>
+        {vehicle.is_sold && <span className="mt-3 inline-block rounded-full bg-red-500/90 px-3 py-1 text-xs font-bold uppercase text-white">Sold</span>}
       </section>
 
-      {photos.length > 1 && (
-        <div className="mx-auto max-w-5xl px-5 pt-6">
-          <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]" role="list" aria-label="Vehicle photos">
-            {photos.map((photo, index) => (
-              <button
-                key={photo}
-                type="button"
-                role="listitem"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Show photo ${index + 1} of ${photos.length}`}
-                aria-current={index === activeIndex}
-                className={`h-16 w-24 flex-none overflow-hidden rounded-lg border-2 transition-opacity sm:h-20 sm:w-32 ${
-                  index === activeIndex ? "border-accent" : "border-transparent opacity-60 hover:opacity-100"
-                }`}
-              >
-                <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </button>
-            ))}
+      {/* Photo frame: the whole photo is always visible, never cropped */}
+      {photos.length > 0 && (
+        <section className="mx-auto max-w-5xl px-5">
+          <div
+            className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black sm:aspect-[16/10]"
+            onClick={() => setViewerOpen(true)}
+          >
+            <img src={activePhoto} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
+            <motion.img
+              key={activePhoto}
+              src={activePhoto}
+              alt={`${vehicle.model_name} photo ${activeIndex + 1}`}
+              className="relative h-full w-full object-contain"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+            />
+
+            {photos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous photo"
+                  onClick={(e) => { e.stopPropagation(); setActiveIndex((activeIndex - 1 + photos.length) % photos.length) }}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-3.5 py-2 text-2xl text-white backdrop-blur hover:bg-black/80"
+                >‹</button>
+                <button
+                  type="button"
+                  aria-label="Next photo"
+                  onClick={(e) => { e.stopPropagation(); setActiveIndex((activeIndex + 1) % photos.length) }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-3.5 py-2 text-2xl text-white backdrop-blur hover:bg-black/80"
+                >›</button>
+              </>
+            )}
+
+            <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white/80 backdrop-blur">
+              {photos.length > 1 ? `${activeIndex + 1} / ${photos.length}` : "1 photo"}
+            </span>
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); setViewerOpen(true) }}
+              className="absolute bottom-3 right-3 rounded-full bg-black/60 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur hover:bg-black/80"
+            >
+              ⤢ Full screen
+            </button>
           </div>
-        </div>
+
+          {photos.length > 1 && (
+            <div className="flex gap-3 overflow-x-auto pb-2 pt-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]" role="list" aria-label="Vehicle photos">
+              {photos.map((photo, index) => (
+                <button
+                  key={photo}
+                  type="button"
+                  role="listitem"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show photo ${index + 1} of ${photos.length}`}
+                  aria-current={index === activeIndex}
+                  className={`h-16 w-24 flex-none overflow-hidden rounded-lg border-2 transition-opacity sm:h-20 sm:w-32 ${
+                    index === activeIndex ? "border-accent" : "border-transparent opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
       <div className="mx-auto max-w-5xl px-5 py-12">
